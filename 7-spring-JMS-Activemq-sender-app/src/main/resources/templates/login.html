@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Login Page</title>
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body class="container  mt-2 mb-2">
+	<h1>User Login Page</h1>
+
+	<span class="badge bg-secondary mt-2  mb-2"  th:if="${param.error}"> Invalid Credentials </span>
+	<span class="badge bg-info mt-2  mb-2" th:if="${param.logout}">Successfully Logout</span>
+	
+	<form th:action="@{/login}">
+		<table class="table">
+			<tr>
+				<td>Username::</td>
+				<td><input type="text" name="username"></td>
+			</tr>
+			<tr>
+				<td>Password::</td>
+				<td><input type="text" name="password"></td>
+			</tr>
+			<tr>
+				<td colspan="2"><input type="submit" value="login"> <input
+					type="reset" value="cancel"></td>
+			</tr>
+		</table>
+	</form>
+	<hr>
+	<br>
+	<h2>
+		<a class="badge bg-warning" href="/oauth2/authorization/google">Google Login</a>
+	</h2>
+</body>
+</html>
